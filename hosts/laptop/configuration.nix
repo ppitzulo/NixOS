@@ -13,7 +13,7 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
-    ../../services.nix
+    ./services.nix
     ../../home
     ../../system/networking.nix
     ../../system/virtualisation.nix
@@ -27,6 +27,10 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes"];
 
+
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+  };
 
   users.users.hidenori = {
     isNormalUser = true;
@@ -43,7 +47,6 @@
   time.timeZone = "America/New_York";
 
   # Configure keymap in X11
-  services.xserver.xkb.layout = "us";
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).

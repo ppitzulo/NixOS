@@ -5,9 +5,9 @@
         networking.networkmanager.enable = true;
         networking = {
                 useDHCP = false;
-                interfaces.enp0s25 = {
+                interfaces.ens18 = {
                         ipv4.addresses = [
-                        { address = "192.168.0.9"; prefixLength = 24; }
+                        { address = "192.168.0.106"; prefixLength = 24; }
                         ];
                 };
                 defaultGateway = "192.168.0.1";
