@@ -1,4 +1,4 @@
-# nixos-configs
+# NixOS Configs
 
 My personal NixOS configuration files. Currently a work in progress expect this to change wildly as I try to migrate different things from my typical Arch setup. There are currently two hosts supported, a server, and a laptop.
 
