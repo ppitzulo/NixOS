@@ -22,7 +22,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.hidenori = import ./home/hidenori.nix;
+            home-manager.users.hidenori = import ./hosts/server/hidenori.nix;
           }
         ];
       };
@@ -36,7 +36,7 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
-            home-manager.users.hidenori = import ./home/hidenori.nix;
+            home-manager.users.hidenori = import ./hosts/laptop/hidenori.nix;
           }
         ];
       };

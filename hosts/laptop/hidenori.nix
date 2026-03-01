@@ -2,11 +2,12 @@
 
 {
   imports = [
-    ./programs/fzf.nix
-    ./programs/tmux.nix
-    ./programs/zsh.nix
-    ./programs/nvim.nix
-    ./programs/git.nix
+    ../../home/programs/fzf.nix
+    ../../home/programs/tmux.nix
+    ../../home/programs/zsh.nix
+    ../../home/programs/nvim.nix
+    ../../home/programs/git.nix
+    ./programs.nix
   ];
 
     home.username = "hidenori";
