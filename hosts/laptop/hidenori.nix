@@ -34,6 +34,9 @@
     nixfmt-rfc-style
     tree
     kdePackages.yakuake
+    firefox
+    brave
+    
   ];
   home.stateVersion = "25.05";
 
