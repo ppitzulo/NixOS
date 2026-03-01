@@ -1,5 +1,6 @@
 {
   description = "NixOS System Configs";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -11,13 +12,20 @@
 
   outputs = { self, nixpkgs, home-manager, ... }:
   {
-    nixosConfigurations.hostname = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
+    nixosConfigurations = {
+      server = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ./hosts/server/configuration.nix
+          home-manager.nixosModules.home-manager
 
-      modules = [
-        ./configuration.nix
-        home-manager.nixosModules.home-manager
-      ];
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.hidenori = import ./home/hidenori.nix;
+          }
+        ];
+      };
     };
   };
 }
