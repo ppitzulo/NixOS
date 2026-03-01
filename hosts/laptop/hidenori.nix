@@ -7,7 +7,7 @@
     ../../home/programs/zsh.nix
     ../../home/programs/nvim.nix
     ../../home/programs/git.nix
-    ./programs.nix
+    ../../home/programs/vscode.nix
   ];
 
     home.username = "hidenori";
@@ -33,6 +33,7 @@
     cmake
     nixfmt-rfc-style
     tree
+    kdePackages.yakuake
   ];
   home.stateVersion = "25.05";
 

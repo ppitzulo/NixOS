@@ -14,7 +14,6 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./services.nix
-    ../../home
     ../../system/networking.nix
     ../../system/virtualisation.nix
   ];
