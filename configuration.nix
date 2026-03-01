@@ -18,6 +18,7 @@
     ./services.nix
     ./home
     ./system/networking.nix
+    ./system/virtualisation.nix
   ];
 
   environment.variables.EDITOR = "nvim";
@@ -25,6 +26,8 @@
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  nix.settings.experimental-features = [ "nix-command" "flakes"];
 
 
   users.users.hidenori = {
@@ -34,23 +37,15 @@
       "video"
       "audio"
       "networkmanager"
+      "docker"
     ];
     shell = pkgs.zsh;
     home = "/home/hidenori";
   };
   time.timeZone = "America/New_York";
 
-  # Select internationalisation properties.
-  # i18n.defaultLocale = "en_US.UTF-8";
-  # console = {
-  #   font = "Lat2-Terminus16";
-  #   keyMap = "us";
-  #   useXkbConfig = true; # use xkb.options in tty.
-  # };
-
   # Configure keymap in X11
   services.xserver.xkb.layout = "us";
-  # services.xserver.xkb.options = "eurosign:e,caps:escape";
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
@@ -65,16 +60,18 @@
 
   programs.zsh.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # Copy the NixOS configuration file and link it from the resulting system
-  # (/run/current-system/configuration.nix). This is useful in case you
-  # accidentally delete configuration.nix.
-  # system.copySystemConfiguration = true;
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+	stdenv.cc.cc
+	  zlib
+	  fuse3
+	  icu
+	  nss
+	  openssl
+	  curl
+	  expat
+	  # Add other libraries here if specific extensions fail
+	];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.

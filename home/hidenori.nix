@@ -13,10 +13,10 @@
     home.homeDirectory = "/home/hidenori";
 
     home.packages = with pkgs; [
-      wget
-      tmux
-      fzf
-      ripgrep
+    wget
+    tmux
+    fzf
+    ripgrep
     lsd
     lazygit
     fd
